@@ -6,13 +6,15 @@ Unter **Open ZIP → GitHub repository → Open public repository** genügt `own
 
 ## Private Projekte in der vorkonfigurierten APK
 
+Die APK verwendet [BoardLens Login](https://github.com/apps/boardlens-login). Der Button **Install app** öffnet die [Installation bei GitHub](https://github.com/apps/boardlens-login/installations/new). Die Client ID ist bereits enthalten.
+
 1. Öffne **Open ZIP → GitHub repository → Connect to GitHub**.
 2. Tippe beim ersten Mal auf **Install app**. Wähle auf GitHub das Konto und unter **Only select repositories** die gewünschten Projekte. Für Organisationen kann eine Freigabe erforderlich sein.
 3. Kehre zu BoardLens zurück und tippe auf **Sign in**. Ist die App bereits installiert, kannst du direkt hier beginnen.
 4. Tippe auf **Copy code & open GitHub**, füge den Code ein und prüfe den App-Namen vor der Freigabe. Kehre zurück und wähle ein Projekt.
 5. Später öffnest du die Liste über **My repositories**. Über **Access** erreichst du die Installation für weitere Konten. Ändere bestehende Freigaben unter GitHub → Settings → Applications → Installed GitHub Apps → Configure. Tippe anschließend in BoardLens auf **Reload**.
 
-## Einmalige Einrichtung für den APK-Build
+## Eigene GitHub App für einen separaten Build
 
 1. Öffne [New GitHub App](https://github.com/settings/apps/new) im gewünschten Konto. Vergib einen eindeutigen Namen, z. B. BoardLens mit deinem GitHub-Namen als Zusatz. Verwende als Homepage die Projektseite oder deine GitHub-Profil-URL.
 2. Aktiviere **Enable Device Flow**. Lass **Expire user authorization tokens** aktiviert. Lass Callback URL und Setup URL leer. Lass **Request user authorization (OAuth) during installation** aus und deaktiviere unter Webhook **Active**.

@@ -31,7 +31,7 @@ class GitHub {
    try(OutputStream out=c.getOutputStream()){out.write(body.getBytes(UTF_8));}
   }
   int status=c.getResponseCode();
-  if(status==200 || (status==302 && token!=null))return c;
+  if(status==200 || (status==400 && body!=null) || (status==302 && token!=null))return c;
   c.disconnect();
   if(status==401 && token!=null)throw new Expired();
   if(status==404 && body!=null)throw new IOException("Check the GitHub App client ID and enable Device Flow.");
@@ -40,7 +40,8 @@ class GitHub {
  }
  JSONObject json(String url,String token,String body)throws Exception{
   HttpURLConnection c=request(url,token,body);
-  try(InputStream in=c.getInputStream()){
+  try(InputStream in=c.getResponseCode()==400?c.getErrorStream():c.getInputStream()){
+   if(in==null)throw new IOException("GitHub rejected the sign-in request.");
    ByteArrayOutputStream data=new ByteArrayOutputStream();
    byte[] block=new byte[8192];
    for(int n;(n=in.read(block))!=-1;){
@@ -54,6 +55,7 @@ class GitHub {
   JSONObject r=json(LOGIN+path,null,"client_id="+URLEncoder.encode(client,"UTF-8")+params);
   switch(r.optString("error")){
    case "":case "authorization_pending":case "slow_down":return r;
+   case "device_flow_disabled":throw new IOException("GitHub sign-in is disabled. The GitHub App owner must enable Device Flow in General settings.");
    case "access_denied":throw new IOException("GitHub authorization declined.");
    case "expired_token":throw new IOException("Code expired. Connect again.");
    case "bad_refresh_token":case "invalid_grant":throw new Expired();

@@ -47,6 +47,19 @@ public class GitHubTest {
   }
  }
  public static void main(String[] args)throws Exception{
+  GitHub disabled=new GitHub("Iv1.example"){
+   HttpURLConnection open(URL url){
+    return new HttpURLConnection(url){
+     public int getResponseCode(){return 400;}
+     public OutputStream getOutputStream(){return new ByteArrayOutputStream();}
+     public InputStream getErrorStream(){return new ByteArrayInputStream("{error:'device_flow_disabled'}".getBytes());}
+     public void connect(){}
+     public boolean usingProxy(){return false;}
+     public void disconnect(){}
+    };
+   }
+  };
+  try{disabled.start();throw new AssertionError();}catch(IOException e){check(e.getMessage().contains("Device Flow"));}
   Stub api=new Stub();
   check(GitHub.nextDelay(api.poll("wait"),5)==12);
   try{api.poll("no");throw new AssertionError();}catch(IOException expected){}
