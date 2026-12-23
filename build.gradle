@@ -1,0 +1,22 @@
+buildscript { repositories { google(); mavenCentral() }; dependencies { classpath "com.android.tools.build:gradle:8.11.1" } }
+apply plugin: "com.android.application"
+android {
+    namespace 'app.boardlens'
+    compileSdk 36
+    buildFeatures { buildConfig true }
+    def client = providers.gradleProperty("boardLensGitHubClientId").getOrElse("")
+    if (client && !(client ==~ /Iv[0-9A-Za-z._-]{8,60}/)) throw new GradleException("Expected a GitHub App client ID")
+    def slug = providers.gradleProperty("boardLensGitHubSlug").getOrElse("")
+    if (slug && (!client || !(slug ==~ /[a-z0-9][a-z0-9-]*/))) throw new GradleException("Expected GitHub App slug and client ID")
+    def installUrl = slug ? "https://github.com/apps/${slug}/installations/new" : ""
+    defaultConfig {
+        buildConfigField "String", "GITHUB_INSTALL_URL", '"'+installUrl+'"'
+        buildConfigField "String", "GITHUB_CLIENT_ID", '"'+client+'"'
+        applicationId "app.boardlens"
+        minSdk 26
+        targetSdk 36
+        versionCode 7
+        versionName "0.4.1"
+    }
+}
+repositories { google(); mavenCentral() }

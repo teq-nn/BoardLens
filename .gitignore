@@ -1,0 +1,13 @@
+/build/
+/.gradle/
+*.log
+*.apk
+local.properties
+audio_endpoint-main.zip
+
+/.codex-attachments/
+/*.png
+/*.zip
+*.jks
+*.keystore
+*.pem
